@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-base-bg text-white font-body antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(124,58,237,0.16), transparent 38%),
+      radial-gradient(circle at 85% 0%, rgba(108,99,255,0.14), transparent 35%),
+      radial-gradient(circle at 50% 100%, rgba(157,78,221,0.08), transparent 45%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    background: rgba(124, 58, 237, 0.4);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:bg-white/[0.09] hover:border-white/20 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium
+      bg-gradient-to-r from-brand-indigo to-brand-purple text-white
+      shadow-glow transition-all duration-300 hover:brightness-110 hover:-translate-y-0.5
+      active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium
+      bg-white/5 border border-white/15 text-white
+      transition-all duration-300 hover:bg-white/10 hover:border-white/30 hover:-translate-y-0.5;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium
+      bg-gradient-to-r from-danger to-rose-600 text-white
+      shadow-glow-danger transition-all duration-300 hover:brightness-110;
+  }
+  .input-field {
+    @apply w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white
+      placeholder:text-white/35 outline-none transition-all duration-200
+      focus:border-brand-indigo/60 focus:bg-white/[0.08] focus:ring-2 focus:ring-brand-indigo/20;
+  }
+  .badge-safe {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-safe/10 text-safe border border-safe/25 px-3 py-1 text-xs font-medium;
+  }
+  .badge-warn {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-warn/10 text-warn border border-warn/25 px-3 py-1 text-xs font-medium;
+  }
+  .badge-danger {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-danger/10 text-danger border border-danger/25 px-3 py-1 text-xs font-medium;
+  }
+}
+
+.leaflet-container {
+  background: #10182E !important;
+  border-radius: 1rem;
+}
